@@ -19,7 +19,6 @@ public class CourseService {
         this.courseRepository = courseRepository;
     }
 
-    // Convert Entity -> Response DTO
     private CourseResponseDTO mapToResponseDTO(Course course) {
         return new CourseResponseDTO(
                 course.getId(),
