@@ -35,7 +35,7 @@ public class CourseService {
         );
     }
 
-    // Convert Request DTO -> Entity
+
     private Course mapToEntity(CourseRequestDTO dto) {
         Course course = new Course();
         course.setName(dto.getName());
