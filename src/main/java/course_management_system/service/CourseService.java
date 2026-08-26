@@ -3,6 +3,7 @@ package course_management_system.service;
 import course_management_system.dto.CourseRequestDTO;
 import course_management_system.dto.CourseResponseDTO;
 import course_management_system.entity.Course;
+import course_management_system.exception.ResourceNotFoundException;
 import course_management_system.repository.CourseRepository;
 import org.springframework.stereotype.Service;
 
@@ -61,14 +62,15 @@ public class CourseService {
                 .collect(Collectors.toList());
     }
 
-    public Optional<CourseResponseDTO> getCourseById(Long id) {
-        return courseRepository.findById(id)
-                .map(this::mapToResponseDTO);
+    public CourseResponseDTO getCourseById(Long id) {
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
+        return mapToResponseDTO(course);
     }
 
     public CourseResponseDTO updateCourse(Long id, CourseRequestDTO requestDTO) {
         Course existingCourse = courseRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Course not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
 
         existingCourse.setName(requestDTO.getName());
         existingCourse.setInstructor(requestDTO.getInstructor());
@@ -84,6 +86,9 @@ public class CourseService {
     }
 
     public void deleteCourse(Long id) {
+        if (!courseRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Course not found with id: " + id);
+        }
         courseRepository.deleteById(id);
     }
 }
