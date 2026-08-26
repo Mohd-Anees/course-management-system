@@ -2,7 +2,8 @@ package course_management_system.controller;
 
 
 
-import course_management_system.entity.Course;
+import course_management_system.dto.CourseRequestDTO;
+import course_management_system.dto.CourseResponseDTO;
 import course_management_system.service.CourseService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,36 +21,30 @@ public class CourseController {
     }
 
     @PostMapping
-    public ResponseEntity<Course> createCourse(@RequestBody Course course) {
-        return ResponseEntity.ok(courseService.createCourse(course));
+    public ResponseEntity<CourseResponseDTO> createCourse(@RequestBody CourseRequestDTO requestDTO) {
+        return ResponseEntity.ok(courseService.createCourse(requestDTO));
     }
 
     @GetMapping
-    public ResponseEntity<List<Course>> getAllCourses() {
+    public ResponseEntity<List<CourseResponseDTO>> getAllCourses() {
         return ResponseEntity.ok(courseService.getAllCourses());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Course> getCourseById(@PathVariable Long id) {
-
-        return courseService.getCourseById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<CourseResponseDTO> getCourseById(@PathVariable Long id) {
+        return ResponseEntity.ok(courseService.getCourseById(id));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Course> updateCourse(
+    public ResponseEntity<CourseResponseDTO> updateCourse(
             @PathVariable Long id,
-            @RequestBody Course course) {
-
-        return ResponseEntity.ok(courseService.updateCourse(id, course));
+            @RequestBody CourseRequestDTO requestDTO) {
+        return ResponseEntity.ok(courseService.updateCourse(id, requestDTO));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCourse(@PathVariable Long id) {
-
         courseService.deleteCourse(id);
-
         return ResponseEntity.noContent().build();
     }
 }
